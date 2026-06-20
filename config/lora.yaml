@@ -1,0 +1,16 @@
+# LoRA hyperparameters — see SPEC.md section 4.2
+
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  task_type: CAUSAL_LM
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+
+  # Optional: save merged model after training
+  merge_and_save: false

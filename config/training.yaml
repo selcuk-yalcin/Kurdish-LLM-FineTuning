@@ -1,0 +1,26 @@
+# Training hyperparameters — see SPEC.md section 4.3
+
+training:
+  num_train_epochs: 3
+  per_device_train_batch_size: 4
+  per_device_eval_batch_size: 4
+  gradient_accumulation_steps: 4
+  learning_rate: 2.0e-4
+  weight_decay: 0.01
+  warmup_ratio: 0.03
+  lr_scheduler_type: cosine
+  max_seq_length: 2048
+  logging_steps: 10
+  eval_steps: 100
+  save_steps: 500
+  save_total_limit: 3
+  bf16: true
+  fp16: false
+  gradient_checkpointing: true
+  optim: adamw_torch
+  report_to: none  # set to "wandb" to enable W&B logging
+
+  # Early stopping (optional)
+  early_stopping:
+    enabled: false
+    patience: 3
